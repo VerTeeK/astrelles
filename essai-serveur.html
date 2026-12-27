@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Essai</title><meta name="robots" content="noindex"><style>body{font:15px monospace;padding:12px}</style></head><body><h1 id="t">essai en cours</h1><ol id="l"></ol><script>
+const U='https://ltsxzpbmpgjfqvflvcxo.supabase.co/rest/v1/rpc/',K='sb_publishable_4xErjeZzWlsIdYn4Wd3q5Q_o3u-QNP2';let ko=0,nb=0;
+const dit=(n,ok,x)=>{nb++;if(!ok)ko++;const e=document.createElement('li');e.textContent=(ok?'ok ':'RATE ')+n+(ok?'':' '+JSON.stringify(x));document.getElementById('l').append(e)};
+async function rpc(f,a){const t=performance.now();const r=await fetch(U+f,{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify(a)});const v=await r.json().catch(()=>null);tps.push(performance.now()-t);return r.ok?v:{ERR:(v&&v.message)||r.status}}
+const tps=[],n=Math.floor(Math.random()*9e4+1e4),mp='essai'+Math.random().toString(36).slice(2,12);
+const P=(niv,p)=>({niveau:niv,puissance:p,arene:1000,tour:3,etape:9,avatar:'kaeda',cadre:'or',titre:'novice',fond:1,devise:'Salut',vitrine:[{id:'kaeda',lvl:3,et:7}],equipe:[{id:'amaya',lvl:3,et:4,eq:{arme:2},an:1},{}],dev:false,stats:{tirages:12}});
+(async()=>{try{
+const A=await rpc('inscrire',{pseudo:'EssaiA'+n,passe:mp,p:P(2,900),appareil:'essai'}),B=await rpc('inscrire',{pseudo:'EssaiB'+n,passe:mp,p:P(3,1900),appareil:'essai'});
+dit('inscrire',A&&A.id&&B&&B.id,[A,B]);const a=(f,x={})=>rpc(f,{j:A.id,s:A.cle,...x}),b=(f,x={})=>rpc(f,{j:B.id,s:B.cle,...x});let r;
+r=await a('sync',{p:P(2,900)});dit('sync',r.code===A.code&&r.courrier===1&&r.passe===true,r);
+r=await rpc('sync',{j:A.id,s:B.cle});dit('mauvaise clé refusée',r.ERR==='profil_inconnu',r);
+r=await rpc('inscrire',{pseudo:'essaia'+n,passe:mp});dit('pseudo déjà pris',/pris/.test(r.ERR||''),r);
+r=await a('sauver',{donnees:'abc',base:0,resume:{etape:1},appareil:'essai'});dit('sauver',r.version===1,r);
+r=await a('sauver',{donnees:'vieux',base:0});dit('conflit entre appareils',r.conflit===true&&r.donnees==='abc',r);
+r=await a('charger');dit('charger',r.donnees==='abc',r);
+r=await rpc('connecter',{pseudo:'essaia'+n,passe:mp,appareil:'essai2'});dit('connexion sur un autre appareil',r.id===A.id&&r.partie&&r.partie.donnees==='abc',r);
+r=await rpc('connecter',{pseudo:'essaia'+n,passe:'faux123'});dit('mauvais mot de passe',!!r.erreur,r);
+r=await a('chercher',{q:'essaib'+n});dit('chercher',r.length===1&&r[0].id===B.id,r);
+r=await a('ami',{cible:B.id,quoi:'demander'});dit('demande',r.etat==='envoyee',r);r=await b('ami',{cible:A.id,quoi:'accepter'});dit('accepter',r.etat==='ami',r);
+r=await a('ecrire',{vers:B.id,texte:'Coucou, un duel ?',emote:''});dit('message',r.texte==='Coucou, un duel ?',r);r=await b('conversation',{avec:A.id,apres:0});dit('conversation',r.length===2&&r[1].texte==='Coucou, un duel ?',r);
+r=await a('offrir_coeurs');dit('cœur offert',r.n===1,r);r=await b('prendre_coeurs');dit('cœur reçu',r.n===1,r);
+r=await b('voir_joueur',{cible:A.code});dit('profil',r.lien==='ami'&&r.equipe[0].id==='amaya',r);
+r=await a('courrier');dit('courrier',r.length===1,r);r=await a('prendre_courrier');dit('cadeau du courrier',r.gemme===200,r);
+r=await a('creer_guilde',{p:{nom:'Essai '+n,sigle:'E'+(n%900+100),embleme:{f:1,a:2,b:3,i:4},descr:'',mode:0,mini:0}});dit('créer une guilde',r.rang===2,r);const G=r.id;
+r=await b('rejoindre_guilde',{g:G});dit('rejoindre',r.etat==='membre',r);r=await b('pointer_guilde');dit('présence',r.jeton===20,r);r=await a('donner_guilde',{n:2});dit('don',r.jeton===55,r);
+r=await a('dire_guilde',{texte:'Bonsoir'});r=await b('fil_guilde',{apres:0});dit('discussion',r.at(-1).texte==='Bonsoir'&&r.at(-1).de.pseudo==='EssaiA'+n,r);
+r=await a('frapper_boss',{degats:5000});dit('boss',r.degats===5000&&r.essais===1,r);r=await a('voir_guilde');dit('voir la guilde',r.membres.length===2&&r.boss.fin>0&&r.boss.fin<=604800,r);
+r=await a('guildes',{q:'essai '+n});dit('chercher une guilde',r.length===1,r);
+for(const q of['puissance','etape','tour','arene','guildes']){r=await a('classement',{quoi:q});dit('classement '+q,r.liste.length>=1&&r.moi,r)}
+r=await fetch(U.replace('rpc/','joueurs'),{headers:{apikey:K}});dit('tables fermées',r.status>=400,r.status);
+for(const f of['moi','ouvre','lettre']){r=await rpc(f,{});dit('fonction interne fermée '+f,!!r.ERR,r)}
+r=await a('supprimer_profil');dit('supprimer A',JSON.stringify(r)==='{}',r);r=await b('supprimer_profil');dit('supprimer B',JSON.stringify(r)==='{}',r);
+r=await rpc('connecter',{pseudo:'essaia'+n,passe:mp});dit('compte bien effacé',!!r.erreur,r);
+}catch(e){dit('arrêt '+e,false,'')}
+tps.sort((x,y)=>x-y);document.getElementById('t').textContent='FINI : '+nb+' essais, '+ko+' rates, temps median '+Math.round(tps[tps.length>>1])+' ms, pire '+Math.round(tps.at(-1))+' ms'})();
+</script></body></html>
