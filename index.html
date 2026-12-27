@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Astrelles</title>
+<meta name="description" content="Collectionne les Astrelles, compose ta troupe et pars en Parade.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17102b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Astrelles">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="f/icone192.png">
+<link rel="apple-touch-icon" href="f/icone180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face { font-family: Jeu; src: url(f/texte.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #17102b; color: #f7f0e2; font: 17px/1.45 Jeu, system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
+#zone { position: fixed; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display: grid; place-items: center; }
+#ecran { display: block; touch-action: none; outline: none; background: #17102b; }
+#attente { position: fixed; inset: 0; background: #1b1426 url(f/fond.jpg) 50% calc(50% - 62px) / cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; transition: opacity .5s; }
+@media (min-aspect-ratio: 4/5) { #attente { background-size: auto 100%; } }
+#attente.fini { opacity: 0; pointer-events: none; }
+#bas { width: min(440px, 100%); padding: 0 26px calc(26px + env(safe-area-inset-bottom)); text-align: center; text-shadow: 0 2px 6px #000a; }
+#barre { height: 14px; border-radius: 9px; border: 2px solid #e8b74e; background: #120a26cc; padding: 2px; overflow: hidden; }
+#plein { height: 100%; width: 100%; border-radius: 6px; background: linear-gradient(#ffe9a8, #ffc02e 55%, #e08a1c); transform-origin: 0 50%; transform: scaleX(0); }
+#dit { margin-top: 10px; min-height: 25px; font-variant-numeric: tabular-nums; }
+#aide { margin-top: 4px; min-height: 44px; font-size: 14px; line-height: 1.5; color: #d9cff2; }
+button { font: inherit; color: #3a2006; background: linear-gradient(#ffe39a, #ffc02e 60%, #e5981f); border: 0; border-radius: 12px; padding: 12px 22px; min-height: 48px; cursor: pointer; }
+button.sombre { color: #f7f0e2; background: #3a2d6b; }
+#saisie { position: fixed; inset: 0; background: #0b0618d9; padding: calc(9vh + env(safe-area-inset-top)) 16px 0; }
+#saisie[hidden] { display: none; }
+#saisie form { max-width: 480px; margin: auto; background: linear-gradient(#33276b, #1c1440); border: 2px solid #e8b74e; border-radius: 18px; padding: 18px; display: grid; gap: 14px; }
+#saisie label { color: #ffdc92; font-size: 18px; }
+#champ { width: 100%; font: inherit; font-size: 20px; color: #fff; background: #160f33; border: 2px solid #6a5a9a; border-radius: 12px; padding: 13px 14px; outline: none; -webkit-user-select: text; user-select: text; }
+#champ:focus { border-color: #ffd76a; }
+#saisie div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+</style>
+</head>
+<body>
+<div id="zone"><canvas id="ecran" tabindex="0"></canvas></div>
+<div id="attente"><div id="bas"><div id="barre"><div id="plein"></div></div><p id="dit">Chargement...</p><p id="aide"></p></div></div>
+<div id="saisie" hidden><form><label id="titre" for="champ"></label><input id="champ" enterkeyhint="done" autocorrect="off" spellcheck="false" autocomplete="off"><div><button type="button" class="sombre" id="annule">Annuler</button><button id="ok">OK</button></div></form></div>
+<script src="index.js?v=96f5a314e0"></script>
+<script>
+'use strict';
+const V = {"version":"0.10.0","moteur":{"gz":["f/moteur.027569546909.gz",9255922],"brut":["f/moteur.6498359ba889.wasm",38034280]},"pack":[["f/jeu0.5944f21cee96.bin",22998542],["f/jeu1.19f330613c76.bin",22998542],["f/jeu2.5c914bf8b4dd.bin",22998542],["f/jeu3.e2f44e685dd9.bin",22998542]],"films":{"astree":["f/astree.61dc38a8cb4d.ogv",29929974],"bris":["f/bris.6e2bd62e6e46.ogv",1675258],"ciel_0":["f/ciel_0.4b262d93632b.ogv",2411862],"ciel_1":["f/ciel_1.e2ed36e7ed64.ogv",3939652],"ciel_2":["f/ciel_2.c6b318e49b0c.ogv",3174067],"ciel_3":["f/ciel_3.684416ec36bb.ogv",3061588],"ciel_4":["f/ciel_4.4d4f50aff421.ogv",4956209],"depart":["f/depart.2f66059be80e.ogv",4046790],"final_1":["f/final_1.478fa542b786.ogv",1305022],"final_2":["f/final_2.9b7140ece324.ogv",1045408],"final_3":["f/final_3.9a4d103fdaba.ogv",1091188],"final_4":["f/final_4.098d3cb31a91.ogv",2536355],"kaeda":["f/kaeda.917a3d15cf04.ogv",4344886],"nerissa":["f/nerissa.0537f3220deb.ogv",3062079],"ombeline":["f/ombeline.42b770b62c44.ogv",2214064],"quercia":["f/quercia.a4209ce0bb78.ogv",3647690],"ravenne":["f/ravenne.068c0a96ba20.ogv",1848908],"temps":["f/temps.00e3158d38c6.ogv",2597088],"ysee":["f/ysee.edb70f3a6478.ogv",4160128]},"base":["depart","ciel_0","ciel_1","ciel_2","ciel_3","ciel_4","final_1","final_2","final_3","final_4","bris","temps"],"edition":"22669971b9"};
+const $ = i => document.getElementById(i), ecran = $('ecran'), attente = $('attente');
+const reseau = window.fetch.bind(window);
+let moteur = null, reserve = null;
+
+// ---------------------------------------------------------------- taille de l'écran de jeu
+function taille() {
+	const z = $('zone').getBoundingClientRect(), h = Math.round(z.height), w = Math.round(z.width > z.height * .8 ? z.height * .5625 : z.width);
+	if (w < 50 || h < 50) return;
+	const k = V.finesse || Math.min(Math.max(window.devicePixelRatio || 1, 720 / w), 2.2, 1100 / w);
+	ecran.style.width = w + 'px'; ecran.style.height = h + 'px';
+	const W = Math.round(w * k), H = Math.round(h * k);
+	if (ecran.width !== W || ecran.height !== H) { ecran.width = W; ecran.height = H; }
+}
+new ResizeObserver(() => { if ($('saisie').hidden) taille(); }).observe($('zone'));
+taille();
+for (const e of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(e, x => x.preventDefault());
+
+// ---------------------------------------------------------------- téléchargements, gardés sur l'appareil
+async function prend(u, n, suit) {
+	for (let essai = 0; ; essai++) {
+		let o = 0;
+		try {
+			let r = reserve && await reserve.match(u).catch(() => null);
+			const neuf = !r;
+			if (neuf) { r = await reseau(u); if (!r.ok) throw new Error('réponse ' + r.status); }
+			const b = new Uint8Array(n), l = r.body.getReader();
+			for (;;) {
+				const { done, value } = await l.read();
+				if (done) break;
+				if (o + value.length > n) throw new Error('taille');
+				b.set(value, o); o += value.length; suit(value.length);
+			}
+			if (o !== n) throw new Error('coupure');
+			if (neuf && reserve) reserve.put(u, new Response(b)).catch(() => {});
+			return b;
+		} catch (e) {
+			suit(-o);
+			if (reserve) await reserve.delete(u).catch(() => {});
+			if (essai >= 5) throw e;
+			await new Promise(k => setTimeout(k, 700 * 2 ** essai));
+		}
+	}
+}
+let fait = 0, total = 0;
+function avance(k) {
+	fait += k;
+	const p = Math.max(0, Math.min(1, fait / total));
+	$('plein').style.transform = 'scaleX(' + p + ')';
+	$('dit').textContent = p < 1 ? 'Chargement ' + Math.floor(fait / 1e6) + ' / ' + Math.round(total / 1e6) + ' Mo' : 'Ouverture du jeu...';
+}
+function panne(t, bouton) {
+	attente.hidden = false; attente.style.display = ''; attente.classList.remove('fini');
+	$('barre').style.display = 'none'; $('aide').textContent = ''; $('dit').textContent = t;
+	const b = document.createElement('button');
+	b.textContent = bouton; b.style.marginTop = '14px'; b.onclick = () => location.reload();
+	$('dit').append(document.createElement('br'), b);
+}
+
+// ---------------------------------------------------------------- ce que le jeu demande à la page
+const films = {};
+async function film(n) {
+	if (!V.films[n] || (films[n] !== undefined && films[n] >= 0)) return;
+	films[n] = 0;
+	const [u, t] = V.films[n]; let f = 0;
+	try { const b = await prend(u, t, k => { f += k; films[n] = Math.max(0, Math.min(.99, f / t)); }); moteur.copyToFS('/tmp/films/' + n + '.ogv', b); films[n] = 1; }
+	catch (e) { films[n] = -1; }
+}
+const S = $('saisie'), C = $('champ');
+let vu = false;
+const A = window.astrelles = {
+	version: V.version, surTexte: null,
+	tactile: () => navigator.maxTouchPoints > 0 || 'ontouchstart' in window,
+	pret() {
+		if (vu) return; vu = true;
+		attente.classList.add('fini'); setTimeout(() => { attente.style.display = 'none'; }, 600);
+		setTimeout(async () => { for (const n of V.base) await film(n); }, 2500);
+	},
+	veut(l) { for (const n of JSON.parse(l)) film(n); },
+	avance(l) { l = JSON.parse(l); let f = 0, t = 0; for (const n of l) { const q = V.films[n]; if (!q) continue; if (films[n] === -1) return -1; f += (films[n] || 0) * q[1]; t += q[1]; } return t ? f / t : 1; },
+	saisie(titre, texte, max, secret) {
+		$('titre').textContent = titre; C.type = secret ? 'password' : 'text'; C.maxLength = max; C.value = texte;
+		C.autocapitalize = secret ? 'none' : 'sentences'; S.hidden = false; C.focus();
+	},
+	copie(t) {
+		const secours = () => { A.saisie('Copie ce texte', t, 99999, false); C.select(); };
+		try { navigator.clipboard.writeText(t).catch(secours); } catch (e) { secours(); }
+	},
+	recharge() { location.replace(location.pathname + '?v=' + Date.now()); }
+};
+function ferme(oui) {
+	if (S.hidden) return;
+	S.hidden = true; C.blur(); ecran.focus({ preventScroll: true }); window.scrollTo(0, 0); taille();
+	if (A.surTexte) A.surTexte(C.value, oui);
+}
+S.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ferme(true); });
+$('annule').addEventListener('click', () => ferme(false));
+// sur iPhone, le clavier ne s'ouvre que pendant un vrai geste du doigt : on le demande quand le doigt se lève
+const hors = x => !(x.target.closest && x.target.closest('form'));
+for (const e of ['touchend', 'pointerup', 'click']) document.addEventListener(e, x => { if (!S.hidden && document.activeElement !== C && hors(x)) C.focus(); }, true);
+for (const e of ['mousedown', 'touchstart']) S.addEventListener(e, x => { if (hors(x)) x.preventDefault(); }, { passive: false });
+ecran.addEventListener('webglcontextlost', e => { e.preventDefault(); if (vu) panne("Le téléphone a mis le jeu en veille. Ta partie est enregistrée.", 'Reprendre'); });
+if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch (e) {}
+
+// ---------------------------------------------------------------- démarrage
+(async () => {
+	try {
+		// la page elle-même peut être une ancienne copie gardée par le navigateur
+		const d = await reseau('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).catch(() => null);
+		if (d && d.edition && d.edition !== V.edition && !location.search.includes(d.edition)) return location.replace(location.pathname + '?v=' + d.edition);
+		if (typeof Engine === 'undefined') throw new Error('moteur');
+		const m = Engine.getMissingFeatures({ threads: false });
+		if (m.length) return panne("Ce navigateur est trop ancien pour le jeu. Mets ton téléphone à jour, ou essaie avec Safari ou Chrome.", 'Réessayer');
+		const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+		if (ios && !navigator.standalone) $('aide').textContent = "Pour jouer en plein écran : bouton Partager, puis « Sur l'écran d'accueil ».";
+		try { reserve = await caches.open('astrelles'); } catch (e) {}
+		const gz = typeof DecompressionStream !== 'undefined', W = gz ? V.moteur.gz : V.moteur.brut;
+		total = W[1] + V.pack.reduce((a, p) => a + p[1], 0); avance(0);
+		const paquet = new Uint8Array(V.pack.reduce((a, p) => a + p[1], 0));
+		let ici = 0; const T = V.pack.map(p => { const q = [p, ici]; ici += p[1]; return q; });
+		const wasm = prend(W[0], W[1], avance);
+		await Promise.all([0, 1].map(async () => { while (T.length) { const [p, o] = T.shift(); paquet.set(await prend(p[0], p[1], avance), o); } }));
+		let w = await wasm;
+		window.fetch = (u, o) => {
+			if (!String(u.url || u).endsWith('index.wasm') || !w) return reseau(u, o);
+			const s = new Blob([w]).stream(); w = null;
+			return Promise.resolve(new Response(gz ? s.pipeThrough(new DecompressionStream('gzip')) : s, { headers: { 'Content-Type': 'application/wasm' } }));
+		};
+		moteur = new Engine({ args: ['--main-pack', 'index.pck'].concat(V.args || []), canvas: ecran, canvasResizePolicy: 0, executable: 'index', experimentalVK: false, fileSizes: {}, focusCanvas: true, gdextensionLibs: [], locale: 'fr', onExit: () => panne('Le jeu est fermé.', 'Rouvrir') });
+		await Promise.all([moteur.init('index'), moteur.preloadFile(paquet, 'index.pck')]);
+		await moteur.start();
+		if (reserve) { const bons = new Set([V.moteur.gz, V.moteur.brut, ...V.pack, ...Object.values(V.films)].map(x => new URL(x[0], location.href).href)); for (const k of await reserve.keys()) if (!bons.has(k.url)) reserve.delete(k); }
+		if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+	} catch (e) {
+		console.error(e);
+		panne(navigator.onLine === false ? 'Pas de connexion.' : "Le chargement s'est arrêté (" + (e && e.message || e) + ').', 'Réessayer');
+	}
+})();
+</script>
+</body>
+</html>
