@@ -25,6 +25,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; backgrou
 #attente.fini { opacity: 0; pointer-events: none; }
 #bas { width: min(440px, 100%); padding: 0 26px calc(26px + env(safe-area-inset-bottom)); text-align: center; text-shadow: 0 2px 6px #000a; }
 #barre { height: 14px; border-radius: 9px; border: 2px solid #e8b74e; background: #120a26cc; padding: 2px; overflow: hidden; }
+#barre { position: relative; }
+#barre.vit::after { content: ''; position: absolute; inset: 2px; border-radius: 6px; background: linear-gradient(90deg, #fff0 30%, #fff9 50%, #fff0 70%); animation: file 1.3s linear infinite; will-change: transform; }
+@keyframes file { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 #plein { height: 100%; width: 100%; border-radius: 6px; background: linear-gradient(#ffe9a8, #ffc02e 55%, #e08a1c); transform-origin: 0 50%; transform: scaleX(0); }
 #dit { margin-top: 10px; min-height: 25px; font-variant-numeric: tabular-nums; }
 #aide { margin-top: 4px; min-height: 44px; font-size: 14px; line-height: 1.5; color: #d9cff2; }
@@ -43,10 +46,10 @@ button.sombre { color: #f7f0e2; background: #3a2d6b; }
 <div id="zone"><canvas id="ecran" tabindex="0"></canvas></div>
 <div id="attente"><div id="bas"><div id="barre"><div id="plein"></div></div><p id="dit">Chargement...</p><p id="aide"></p></div></div>
 <div id="saisie" hidden><form><label id="titre" for="champ"></label><input id="champ" enterkeyhint="done" autocorrect="off" spellcheck="false" autocomplete="off"><div><button type="button" class="sombre" id="annule">Annuler</button><button id="ok">OK</button></div></form></div>
-<script src="index.js?v=f3f9b17cf4"></script>
+<script src="index.js?v=9a514432c9"></script>
 <script>
 'use strict';
-const V = {"version":"0.23.1","moteur":{"gz":["f/moteur.027569546909.gz",9255922],"brut":["f/moteur.6498359ba889.wasm",38034280]},"pack":[["f/jeu.a2001ddbcd3b.bin",2564576],["f/jeu.64910120512c.bin",2616864],["f/jeu.795699bf4551.bin",2558528],["f/jeu.c0d4c1d7f396.bin",3235984],["f/jeu.e2d174499a11.bin",2836608],["f/jeu.711e5c7c81de.bin",2548720],["f/jeu.990d44998c7e.bin",3692880],["f/jeu.13eac98c3ff0.bin",2637232],["f/jeu.518219f37183.bin",2517312],["f/jeu.ffe0fc2d27fd.bin",3009344],["f/jeu.76b2b32dbb2d.bin",5366496],["f/jeu.1c75868b0dff.bin",6133328],["f/jeu.ac321623b392.bin",2883696],["f/jeu.2f699d1981a5.bin",3113920],["f/jeu.8ed84aa00c45.bin",3384976],["f/jeu.2e2cf1a78535.bin",3068160],["f/jeu.abfa0864a94c.bin",3525696],["f/jeu.f14e6a9625f9.bin",3584032],["f/jeu.c89b995ae7a4.bin",3501744],["f/jeu.dd968b933fde.bin",2968752],["f/jeu.bfa91209f5a7.bin",2793104],["f/jeu.e7ed6a63ded0.bin",3874240],["f/jeu.55af4441957d.bin",3255904],["f/jeu.638544873de5.bin",2787328],["f/jeu.f83457922af1.bin",2655456],["f/jeu.a22ea0bce1d7.bin",2539968],["f/jeu.43d97aba02d6.bin",2621504],["f/jeu.93b00b0c23f3.bin",3106288],["f/jeu.39ae445fb4fc.bin",2689584],["f/jeu.ea32d3a67659.bin",2663472],["f/jeu.8ab88fa69f9e.bin",2675600],["f/jeu.433290b50e73.bin",2570944],["f/jeu.4311ba73b21d.bin",2818816],["f/jeu.0116262cb64c.bin",2592672],["f/jeu.1896581d3340.bin",2580528],["f/jeu.cdb98a60695a.bin",2585088],["f/jeu.8c8443d2120f.bin",2636944],["f/jeu.ddf6cb5c3974.bin",2505184],["f/jeu.03d60ab3c700.bin",2502016],["f/jeu.aa97e5eb9423.bin",6963072],["f/jeu.21b19ea696a2.bin",5253664],["f/jeu.b9e4db1380c3.bin",3556880],["f/jeu.c2a7ba8682d1.bin",2768752],["f/jeu.fc43bfd56d2d.bin",201956]],"films":{"astree":["f/astree.61dc38a8cb4d.ogv",29929974],"bris":["f/bris.6e2bd62e6e46.ogv",1675258],"ciel_0":["f/ciel_0.4b262d93632b.ogv",2411862],"ciel_1":["f/ciel_1.e2ed36e7ed64.ogv",3939652],"ciel_2":["f/ciel_2.c6b318e49b0c.ogv",3174067],"ciel_3":["f/ciel_3.684416ec36bb.ogv",3061588],"ciel_4":["f/ciel_4.4d4f50aff421.ogv",4956209],"depart":["f/depart.2f66059be80e.ogv",4046790],"kaeda":["f/kaeda.917a3d15cf04.ogv",4344886],"nerissa":["f/nerissa.0537f3220deb.ogv",3062079],"ombeline":["f/ombeline.42b770b62c44.ogv",2214064],"quercia":["f/quercia.a4209ce0bb78.ogv",3647690],"ravenne":["f/ravenne.7fde30800efc.ogv",834391],"temps":["f/temps.00e3158d38c6.ogv",2597088],"ysee":["f/ysee.2ceb30ebdf21.ogv",1482158]},"base":["depart","ciel_0","ciel_1","ciel_2","ciel_3","ciel_4","bris","temps"],"edition":"2799c35b45"};
+const V = {"version":"0.24.0","moteur":{"gz":["f/moteur.027569546909.gz",9255922],"brut":["f/moteur.6498359ba889.wasm",38034280]},"pack":[["f/jeu.e091eadda31d.bin",2990704],["f/jeu.88223198aa1c.bin",3134080],["f/jeu.9cf1c71e4950.bin",2749280],["f/jeu.0795902144d4.bin",4889904],["f/jeu.711e5c7c81de.bin",2548720],["f/jeu.990d44998c7e.bin",3692880],["f/jeu.13eac98c3ff0.bin",2637232],["f/jeu.518219f37183.bin",2517312],["f/jeu.ffe0fc2d27fd.bin",3009344],["f/jeu.76b2b32dbb2d.bin",5366496],["f/jeu.1c75868b0dff.bin",6133328],["f/jeu.ac321623b392.bin",2883696],["f/jeu.2f699d1981a5.bin",3113920],["f/jeu.8ed84aa00c45.bin",3384976],["f/jeu.2e2cf1a78535.bin",3068160],["f/jeu.abfa0864a94c.bin",3525696],["f/jeu.f14e6a9625f9.bin",3584032],["f/jeu.c89b995ae7a4.bin",3501744],["f/jeu.dd968b933fde.bin",2968752],["f/jeu.bfa91209f5a7.bin",2793104],["f/jeu.e7ed6a63ded0.bin",3874240],["f/jeu.55af4441957d.bin",3255904],["f/jeu.29bc14d2d412.bin",2874256],["f/jeu.0b28c8cd3723.bin",2578048],["f/jeu.03a6c73160c7.bin",2609936],["f/jeu.09ee2905c19e.bin",2577408],["f/jeu.93b00b0c23f3.bin",3106288],["f/jeu.39ae445fb4fc.bin",2689584],["f/jeu.ea32d3a67659.bin",2663472],["f/jeu.c5307dbb5bf6.bin",2658464],["f/jeu.433290b50e73.bin",2570944],["f/jeu.4311ba73b21d.bin",2818816],["f/jeu.0116262cb64c.bin",2592672],["f/jeu.00905fdcc35f.bin",2603264],["f/jeu.72379fe788ea.bin",2515888],["f/jeu.c1b1daa94cda.bin",2532736],["f/jeu.b96ed1cf78fd.bin",2902352],["f/jeu.b6278846fa73.bin",3103168],["f/jeu.480b88a1b388.bin",7545632],["f/jeu.21b19ea696a2.bin",5253664],["f/jeu.b9e4db1380c3.bin",3556880],["f/jeu.01d583f7b422.bin",414304],["f/jeu.3b98014fb5f2.bin",206464]],"images":["f/images.91f2d342b830.json",43219],"films":{"astree":["f/astree.36ecc2ea32ea.ogv",22606055],"bris":["f/bris.39567678eebd.ogv",1004561],"ciel_0":["f/ciel_0.f109185de705.ogv",1655783],"ciel_1":["f/ciel_1.d4efa1ccc58e.ogv",2744651],"ciel_2":["f/ciel_2.5a23dc58872e.ogv",2029881],"ciel_3":["f/ciel_3.b94ef1d24b1a.ogv",2029246],"ciel_4":["f/ciel_4.6a79807ce672.ogv",3399914],"depart":["f/depart.2d038a0cae8b.ogv",2984669],"kaeda":["f/kaeda.144005c2fb8c.ogv",3043223],"nerissa":["f/nerissa.d4c4398529b5.ogv",2106274],"ombeline":["f/ombeline.08d973b18e81.ogv",1440156],"quercia":["f/quercia.3b31a6b97c97.ogv",2424991],"ravenne":["f/ravenne.d0db9af8ed74.ogv",491745],"temps":["f/temps.eaaa7e2209dc.ogv",1701055],"ysee":["f/ysee.cc033918c089.ogv",1012698]},"base":["depart","ciel_0","ciel_1","ciel_2","ciel_3","ciel_4","bris","temps"],"edition":"2342c2f482"};
 const $ = i => document.getElementById(i), ecran = $('ecran'), attente = $('attente');
 const reseau = window.fetch.bind(window);
 let moteur = null, reserve = null, etape = 'page';
@@ -64,6 +67,10 @@ new ResizeObserver(() => { if ($('saisie').hidden) taille(); }).observe($('zone'
 taille();
 for (const e of ['gesturestart', 'contextmenu', 'dblclick']) document.addEventListener(e, x => x.preventDefault());
 
+// ---------------------------------------------------------------- le rythme : le jeu suit l'écran, mais un passage trop proche du précédent est sauté (écrans à 120 Hz, mode économie)
+let ecart = 10, dernier = 0;
+const passage = window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame = f => { const g = t => { if (t - dernier < ecart) return passage(g); dernier = t; f(t); }; return passage(g); };
 // ---------------------------------------------------------------- téléchargements, gardés sur l'appareil
 async function prend(u, n, suit, b) {
 	b = b || new Uint8Array(n);
@@ -115,16 +122,75 @@ async function film(n) {
 	try { const b = await prend(u, t, k => { f += k; films[n] = Math.max(0, Math.min(.99, f / t)); }); moteur.copyToFS('/tmp/films/' + n + '.ogv', b); films[n] = 1; }
 	catch (e) { films[n] = -1; }
 }
+// ---------------------------------------------------------------- les images : le navigateur les déchiffre à côté du jeu, qui ne s'arrête plus pour ça
+const I = { t: {}, p: null, vite: [], lent: [], points: 0, prets: [], poids: new Map(), sait: 0 }, REGLES = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+const ouvre = b => createImageBitmap(new Blob([b], { type: 'image/webp' }), REGLES);
+// ce navigateur rend-il les couleurs exactes ? 1 : les images pleines, 2 : celles à trous aussi. Sinon le jeu les ouvre lui-même.
+async function essaieImages() {
+	try {
+		const b = await ouvre(Uint8Array.from(atob('UklGRjYAAABXRUJQVlA4TCkAAAAvAgAAEBcgEEj8fUIYZyCBQKKTP8Awk4gFE9WBx9F9wP8gxR+ViOh/AAA='), c => c.charCodeAt(0)));
+		const g = document.createElement('canvas').getContext('webgl2', { antialias: false }), v = new Uint8Array(12);
+		g.bindTexture(g.TEXTURE_2D, g.createTexture());
+		g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, b); b.close();
+		g.bindFramebuffer(g.FRAMEBUFFER, g.createFramebuffer());
+		g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, g.getParameter(g.TEXTURE_BINDING_2D), 0);
+		g.readPixels(0, 0, 3, 1, g.RGBA, g.UNSIGNED_BYTE, v);
+		const juste = [200, 100, 50, 255, 40, 180, 220, 128, 230, 120, 60, 0].map((x, i) => Math.abs(x - v[i]) < 6);
+		I.sait = juste.every(x => x) ? 2 : juste.slice(0, 4).every(x => x) ? 1 : 0;
+		const f = g.getExtension('WEBGL_lose_context'); if (f) f.loseContext();
+	} catch (e) { I.sait = 0; }
+}
+// plusieurs à la fois, tant que le tout tient dans une trentaine de Mo ; celles que le jeu attend passent devant
+function dechiffre() {
+	while (I.vite.length || I.lent.length) {
+		const l = I.vite.length ? I.vite : I.lent, q = l[0], r = I.t[q.n];
+		q.k = r[2] * r[3];
+		if (I.points && I.points + q.k > 8e6) return;
+		l.shift(); I.points += q.k;
+		ouvre(I.p.subarray(r[0], r[0] + r[1])).then(b => { q.b = b; }, () => { q.b = null; }).then(() => { I.prets.push(q); });
+	}
+}
 const S = $('saisie'), C = $('champ');
 let vu = false;
 const A = window.astrelles = {
 	version: V.version, surTexte: null,
+	// le jeu se prépare derrière l'image : la barre repart de zéro
+	prepare(p) { $('plein').style.transform = 'scaleX(' + p + ')'; $('dit').textContent = 'Préparation du jeu...'; $('barre').classList.add('vit'); },
+	// 60 images par seconde, ou 30 en économie : 10 ms laissent passer un écran à 60 ou 90 Hz et en sautent une sur deux à 120
+	rythme(n) { ecart = n < 45 ? 27 : 10; },
 	tactile: () => navigator.maxTouchPoints > 0 || 'ontouchstart' in window,
 	pret() {
 		if (vu) return; vu = true;
 		attente.classList.add('fini'); setTimeout(() => { attente.style.display = 'none'; }, 600);
 		setTimeout(async () => { for (const n of V.base) await film(n); }, 2500);
 	},
+	// largeur, hauteur et réglages d'une image que la page sait ouvrir, en un seul nombre ; 0 sinon
+	taille(n) { const r = I.t[n]; return r && (I.sait > 1 || (I.sait && !(r[4] & 2))) ? r[2] * 16384 + r[3] * 2 + (r[4] & 1) : 0; },
+	image(id, n, vite) { const q = { id, n, x: window.astrellesGL.textures[id] }; (vite ? I.vite : I.lent).push(q); dechiffre(); },
+	presse(id) { for (const l of [I.vite, I.lent]) { const k = l.findIndex(q => q.id === id); if (k >= 0) { I.vite.unshift(l.splice(k, 1)[0]); return; } } },
+	// donne à la carte graphique les images prêtes, sans dépasser tant de points par passage ; rend leurs numéros (négatif : à ouvrir par le jeu)
+	pose(max) {
+		let r = '', t = 0;
+		while (I.prets.length && (!t || t + I.prets[0].k <= max)) {
+			const q = I.prets.shift(), G = window.astrellesGL, g = G.currentContext.GLctx;
+			if (q.b && G.textures[q.id] === q.x) {
+				const av = g.getParameter(g.TEXTURE_BINDING_2D), m = I.t[q.n][4] & 1;
+				g.bindTexture(g.TEXTURE_2D, q.x);
+				g.bindBuffer(g.PIXEL_UNPACK_BUFFER, null);
+				g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, q.b);
+				if (m) { g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAX_LEVEL, 1000); g.generateMipmap(g.TEXTURE_2D); }
+				g.bindTexture(g.TEXTURE_2D, av);
+				I.poids.set(q.id, [q.x, q.k * (m ? 5.33 : 4)]);
+			}
+			t += q.k; I.points -= q.k;
+			r += (r ? ',' : '') + (q.b ? q.id : -q.id);
+			if (q.b) q.b.close();
+		}
+		dechiffre();
+		return r;
+	},
+	// la place que ces images occupent, en octets
+	octets() { let t = 0; for (const [k, v] of I.poids) if (window.astrellesGL.textures[k] === v[0]) t += v[1]; else I.poids.delete(k); return t; },
 	veut(l) { for (const n of JSON.parse(l)) film(n); },
 	avance(l) { l = JSON.parse(l); let f = 0, t = 0; for (const n of l) { const q = V.films[n]; if (!q) continue; if (films[n] === -1) return -1; f += (films[n] || 0) * q[1]; t += q[1]; } return t ? f / t : 1; },
 	saisie(titre, texte, max, secret) {
@@ -164,7 +230,7 @@ if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } ca
 		if (ios && !navigator.standalone) $('aide').textContent = "Pour jouer en plein écran : bouton Partager, puis « Sur l'écran d'accueil ».";
 		try { reserve = await caches.open('astrelles'); } catch (e) {}
 		const gz = typeof DecompressionStream !== 'undefined', W = gz ? V.moteur.gz : V.moteur.brut;
-		total = W[1] + V.pack.reduce((a, p) => a + p[1], 0); avance(0);
+		total = W[1] + V.images[1] + V.pack.reduce((a, p) => a + p[1], 0); avance(0);
 		// d'abord le moteur, compilé une bonne fois ; ensuite seulement les images et les sons, écrits à leur place définitive
 		etape = 'moteur';
 		let w = await prend(W[0], W[1], avance);
@@ -174,13 +240,15 @@ if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } ca
 		const paquet = new Uint8Array(V.pack.reduce((a, p) => a + p[1], 0));
 		let ici = 0;
 		for (const p of V.pack) { await prend(p[0], p[1], avance, paquet.subarray(ici, ici + p[1])); ici += p[1]; }
+		I.t = JSON.parse(new TextDecoder().decode(await prend(V.images[0], V.images[1], avance)));
+		I.p = paquet; await essaieImages();
 		etape = 'ouverture';
 		// surtout pas le tableau lui-même : le moteur s'en sert comme nom de fichier et l'écrirait en toutes lettres (3 Go)
 		window.fetch = (u, o) => String(u.url || u).endsWith('index.wasm') ? Promise.resolve(new Response(new Uint8Array(1))) : reseau(u, o);
 		moteur = new Engine({ args: ['--main-pack', 'index.pck'].concat(V.args || []), canvas: ecran, canvasResizePolicy: 0, executable: 'index', experimentalVK: false, fileSizes: {}, focusCanvas: true, gdextensionLibs: [], locale: 'fr', onExit: () => panne('Le jeu est fermé.', 'Rouvrir') });
 		await Promise.race([Promise.all([moteur.init('index'), moteur.preloadFile(paquet.buffer, 'index.pck')]), new Promise((_, non) => { window.astrellesEchec = non; })]);
 		await moteur.start();
-		if (reserve) { const bons = new Set([V.moteur.gz, V.moteur.brut, ...V.pack, ...Object.values(V.films)].map(x => new URL(x[0], location.href).href)); for (const k of await reserve.keys()) if (!bons.has(k.url)) reserve.delete(k); }
+		if (reserve) { const bons = new Set([V.moteur.gz, V.moteur.brut, V.images, ...V.pack, ...Object.values(V.films)].map(x => new URL(x[0], location.href).href)); for (const k of await reserve.keys()) if (!bons.has(k.url)) reserve.delete(k); }
 		if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 	} catch (e) {
 		console.error(e);
